@@ -12,7 +12,7 @@
     background: #f0f4f8;
     color: #1f2933;
 }
-body p {
+  body p {
     margin: 4px 0 0; 
 }
   header { 
@@ -106,12 +106,48 @@ ul li
     font-weight: normal;
     text-align: left;
 }
+  .alternativa.correta:disabled {
+    background: #dcfce7;
+    color: #14532d;
+    cursor: default;
+  }
+  .alternativa.errada:disabled {
+    background: #fee2e2;
+    color: #7f1d1d;
+    cursor: default;
+  }
+  .alternativa.inativa:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    opacity: 75%;
+    cursor:default;
+
+  }
 
   #prox_pergunta {
     background: #0f766e;
     color: #fff;
     width: 100%;
     padding: 12px 16px;
+  }
+
+  .feedback {
+    margin-top: 14px;
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .feedback--acerto {
+    background: #dcfce7;
+    color: #000;
+  }
+  .feedback--erro {
+    background: #fee2e2;
+    color: #000;
+  }
+
+  .oculto {
+    display: none;
   }
 
   .dicas {
@@ -132,8 +168,8 @@ ul li
 </head>
 <body>
 <header>
-  <h1>Simulador de meta de poupança</h1>
-  <p>Descubra em quantas semanas você chega à sua meta.</p>
+  <h1>EduMind$</h1>
+  <p>Lição</p>
 </header>
 
 <main class="container">
@@ -154,7 +190,7 @@ ul li
   </div>
   
   <div class="campo">
-    <p>
+    <p id="progresso-pergunta">
         Pergunta X de X
     </p>
     <h2>[ENUNCIADO]</h2>
@@ -165,12 +201,12 @@ ul li
     </ul>
   </div>
 
-  <div class="campo">
-    <p><b>[Acertou!/Errou]</b> [RESPOSTA PERSONALIZADA]</p>
+  <div id="feedback-quiz" class="feedback oculto">
+    <p id="texto-feedback"><b>[Acertou!/Errou]</b> [RESPOSTA PERSONALIZADA]</p>
   </div>
 
   <div class="campo">
-    <button id="prox_pergunta" type="button">Próxima Pergunta</button>
+    <button id="prox_pergunta" class="oculto" type="button">Próxima Pergunta</button>
   </div>
   
   
