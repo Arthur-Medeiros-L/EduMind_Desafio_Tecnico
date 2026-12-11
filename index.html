@@ -52,6 +52,9 @@
     list-style-type: none;
     margin-bottom: 10px;
 }
+  h2{
+    font-size: 20px;
+  }
   h3 {
     font-size: 18px;
     color: #0f766e;
@@ -132,7 +135,7 @@
   }
 
   .feedback {
-    margin-top: 14px;
+    margin-bottom: 20px;
     border-radius: 8px;
     padding: 12px 16px;
   }
@@ -254,7 +257,7 @@
     <div id="aviso-trilha" class="feedback oculto" role="status" aria-live="polite"></div>
 
     <div class="acoes-resultado">
-      <button id="btn-continuar" type="button">Continuar a trilha</button>
+      <button id="btn-continuar" class="btn-secundario" type="button">Continuar a trilha</button>
       <button id="btn-refazer" class="btn-secundario" type="button">Refazer o quiz</button>
     </div>
   </section>
@@ -289,33 +292,33 @@
       "b) O caderno para as aulas",
       "c) Um lanche na cantina"
     ],
-    correta: 1, // índice 1 = segunda alternativa ("b) O caderno para as aulas")
+    correta: 1, // alternativa (B)")
     acerto: "Acertou! O caderno é essencial para os estudos.",
     erro: "Ainda não. Esse item pode esperar; o caderno é essencial para os estudos."
   },
   {
     progresso: "PERGUNTA 2 DE 3",
-    enunciado: "[PERGUNTA 2]",
+    enunciado: "Qual atitude ajuda a separar necessidade de desejo antes de comprar?",
     alternativas: [
-      "a) [ALTERNATIVA A)]",
-      "b) [ALTERNATIVA B)]",
-      "c) [ALTERNATIVA C)]"
+      "a) Comprar logo para não perder a promoção",
+      "b) Esperar 48 horas e perguntar se precisa mesmo",
+      "c) Comprar o que os amigos têm"
     ],
-    correta: 0, // índice 0 = alternativa (A)")
-    acerto: "Acertou!",
-    erro: "Ainda não. Esse item pode esperar."
+    correta: 1, // alternativa (B)")
+    acerto: "Isso! Esperar ajuda a evitar compras por impulso.",
+    erro: "Ainda não. Dar um tempo antes de comprar ajuda a decidir melhor."
   },
   {
     progresso: "PERGUNTA 3 DE 3",
-    enunciado: "[PERGUNTA 3]",
+    enunciado: "Bianca tem R$ 50,00 de mesada. Ela precisa pagar R$ 20,00 de condução nesta semana e quer um lanche de R$ 35,00. O que faz mais sentido?",
     alternativas: [
-      "a) [ALTERNATIVA A)]",
-      "b) [ALTERNATIVA B)]",
-      "c) [ALTERNATIVA C)]"
+      "a) Comprar o lanche e ver depois como paga a condução",
+      "b) Pagar a condução e usar o que sobra com o lanche ou guardar",
+      "c) Pedir dinheiro emprestado para fazer os dois"
     ],
-    correta: 2, // índice 2 = alternativa (C)")
-    acerto: "Acertou!",
-    erro: "Ainda não. Esse item pode esperar."
+    correta: 1, // alternativa (B)")
+    acerto: "Muito bem! Primeiro a necessidade, depois o desejo.",
+    erro: "Ainda não. A condução é uma necessidade e vem antes do lanche."
   }
 ];
 
