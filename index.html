@@ -150,6 +150,52 @@ ul li
     display: none;
   }
 
+  .resultado {
+    text-align: center;
+  }
+
+  .icone-conquista{
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #fbbf24;
+    color: #0f766e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+  }
+
+  .placar{
+    margin: 0;
+    color: #0f766e;
+  }
+
+  .resumo-lista {
+    max-width: 420px;
+    margin: 20px auto;
+    text-align: left;
+  }
+
+  .resumo-lista li {
+    padding: 10px 4px;
+    margin-bottom: 0;
+  }
+
+  .acoes-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .btn-secundario  {
+    background: #fff;
+    color: #0f766e;
+  }
+
   .dicas {
     margin-top: 20px;
     font-size: 15px;
@@ -173,51 +219,70 @@ ul li
 </header>
 
 <main class="container">
-  <div class="campo">
-    <p><b>Necessidade ou desejo?</b>
-        <br><br>
-        Necessidades são aquilo de que você precisa para viver e estudar: alimentação, transporte para
-        a escola, material escolar, remédios. Desejos são coisas que deixam a vida mais gostosa, mas
-        que podem esperar: um tênis de marca, um fone novo, um lanche fora de casa.
-        <br><br>
-        A mesma coisa pode ser necessidade para uma pessoa e desejo para outra. Um celular simples
-        pode ser necessário para estudar; trocar de celular só porque saiu um modelo novo é um desejo.
-        <br><br>
-        Antes de comprar, faça duas perguntas: "Eu preciso disso agora?" e "O que acontece se eu
-        esperar?". Esperar 48 horas antes de uma compra por impulso ajuda a decidir melhor e a
-        guardar dinheiro para o que importa.
-</p>
-  </div>
-  
-  <div class="campo">
-    <p id="progresso-pergunta">
-        Pergunta X de X
-    </p>
-    <h2 id="enunciado-pergunta">[ENUNCIADO]</h2>
-    <ul class="alternativas">
-        <li><button class="alternativa" type="button">[ALTERNATIVA A]</button></li>
-        <li><button class="alternativa" type="button">[ALTERNATIVA B]</button></li>
-        <li><button class="alternativa" type="button">[ALTERNATIVA C]</button></li>
-    </ul>
-  </div>
+  <section id="tela-quiz">
+    <div class="campo">
+      <p><b>Necessidade ou desejo?</b>
+          <br><br>
+          Necessidades são aquilo de que você precisa para viver e estudar: alimentação, transporte para
+          a escola, material escolar, remédios. Desejos são coisas que deixam a vida mais gostosa, mas
+          que podem esperar: um tênis de marca, um fone novo, um lanche fora de casa.
+          <br><br>
+          A mesma coisa pode ser necessidade para uma pessoa e desejo para outra. Um celular simples
+          pode ser necessário para estudar; trocar de celular só porque saiu um modelo novo é um desejo.
+          <br><br>
+          Antes de comprar, faça duas perguntas: "Eu preciso disso agora?" e "O que acontece se eu
+          esperar?". Esperar 48 horas antes de uma compra por impulso ajuda a decidir melhor e a
+          guardar dinheiro para o que importa.
+      </p>
+    </div>
 
-  <div id="feedback-quiz" class="feedback oculto">
-    <p id="texto-feedback"><b>[Acertou!/Errou]</b> [RESPOSTA PERSONALIZADA]</p>
-  </div>
+    <div class="campo">
+      <p id="progresso-pergunta">
+          Pergunta X de X
+      </p>
+      <h2 id="enunciado-pergunta">[ENUNCIADO]</h2>
+      <ul class="alternativas">
+          <li><button class="alternativa" type="button">[ALTERNATIVA A]</button></li>
+          <li><button class="alternativa" type="button">[ALTERNATIVA B]</button></li>
+          <li><button class="alternativa" type="button">[ALTERNATIVA C]</button></li>
+      </ul>
+    </div>
 
-  <div class="campo">
-    <button id="prox-pergunta" class="oculto" type="button">Próxima Pergunta</button>
-  </div>
+    <div id="feedback-quiz" class="feedback oculto">
+      <p id="texto-feedback"><b>[Acertou!/Errou]</b> [RESPOSTA PERSONALIZADA]</p>
+    </div>
+
+    <div class="campo">
+      <button id="prox-pergunta" class="oculto" type="button">Próxima Pergunta</button>
+    </div>
+  </section>
   
+  <section id="tela-resultado" class="resultado-box oculto">
+    <div class="icone-conquista">
+      ★
+    </div>
+
+    <h2 id="placar-resultado" class="placar">0 de 3</h2>
+    <p>acertos no quiz</p>
+
+    <ul id="resumo-quiz" class="resumo-lista"></ul>
+
+    <div id="aviso-trilha" class="feedback oculto" role="status" aria-live="polite"></div>
+
+    <div class="acoes-resultado">
+      <button id="btn-continuar" type="button">Continuar a trilha</button>
+      <button id="btn-refazer" class="btn-secundario" type="button">Refazer o quiz</button>
+    </div>
+  </section>
   
 </main>
 
 <footer>Página de teste do processo seletivo EduMind$. Tema fictício.</footer>
 
 <script>
-  let indiceAtual = 0; // começa na pergunta 0 (a primeira)
-  let acertos = 0;     // começa com 0 acertos
-  let historico = [];  // vai guardar true (acertou) ou false (errou) para a tela final[cite: 6]
+  let indiceAtual = 0;
+  let acertos = 0;
+  let historico = [];
 
   // Pegando os elementos do HTML (ajuste os IDs para os que você usar no seu index.html)
   const Progresso = document.getElementById("progresso-pergunta");
@@ -225,6 +290,13 @@ ul li
   const botoesAlt = document.querySelectorAll(".alternativa");
   const Feedback = document.getElementById("feedback-quiz");
   const btnProx = document.getElementById("prox-pergunta");
+  
+  const telaQuiz = document.getElementById("tela-quiz");
+  const telaResultado = document.getElementById("tela-resultado");
+  const placarResultado = document.getElementById("placar-resultado");
+  const resumoQuiz = document.getElementById("resumo-quiz");
+  const btnContinuar = document.getElementById("btn-continuar");
+  const btnRefazer = document.getElementById("btn-refazer");
   
   const perguntas = [
   {
@@ -271,12 +343,10 @@ function mostrarPergunta() {
   Progresso.textContent = atual.progresso;
   Enunciado.textContent = atual.enunciado;
 
-  // Esconde feedback e botão "Próxima pergunta" até o usuário responder[cite: 6]
   Feedback.classList.add("oculto");
   Feedback.classList.remove("feedback--acerto", "feedback--erro");
   btnProx.classList.add("oculto");
 
-  // Preenche cada um dos 3 botões e deixa pronto para clique
   botoesAlt.forEach((botao, indice) => {
     botao.textContent = atual.alternativas[indice];
     botao.disabled = false;
@@ -293,7 +363,6 @@ function responder(indiceClicado) {
   }
   historico.push(acertou);
 
-  // Atualiza visual e bloqueia todos os botões após responder[cite: 6]
   botoesAlt.forEach((botao, indice) => {
     botao.disabled = true;
 
@@ -306,36 +375,60 @@ function responder(indiceClicado) {
     }
   });
 
-  // Mostra o feedback de acerto ou erro
   Feedback.textContent = acertou ? atual.acerto : atual.erro;
   Feedback.classList.remove("oculto", "feedback--acerto", "feedback--erro");
   Feedback.classList.add(acertou ? "feedback--acerto" : "feedback--erro");
 
-  // Revela o botão "Próxima pergunta" só depois da resposta[cite: 6]
   btnProx.classList.remove("oculto");
 }
 
-// Clique em cada alternativa
 botoesAlt.forEach((botao, indice) => {
   botao.addEventListener("click", () => {
     responder(indice);
   });
 });
 
-// Clique em "Próxima pergunta"
 btnProx.addEventListener("click", () => {
   indiceAtual++;
 
   if (indiceAtual < perguntas.length) {
     mostrarPergunta();
   } else {
-    // Aqui você troca para a tela de resultado final (Tela 2)[cite: 6]
-    console.log("Fim do quiz! Acertos:", acertos, "Histórico:", historico);
+    mostrarResultado();
   }
 });
 
 // Inicia a primeira pergunta assim que a página carrega
 mostrarPergunta();
+
+function mostrarResultado() {
+  // 1. Troca da tela do quiz para a tela de resultado
+  telaQuiz.classList.add("oculto");
+  telaResultado.classList.remove("oculto");
+
+  // 2. Atualiza o placar (ex.: "2 de 3")
+  placarResultado.textContent = `${acertos} de ${perguntas.length}`;
+
+  // 3. Monta a lista com o resultado de cada pergunta
+  resumoQuiz.innerHTML = "";
+  historico.forEach((acertou, idx) => {
+    const item = document.createElement("li");
+    item.textContent = acertou
+      ? `Pergunta ${idx + 1}: ✓ acertou`
+      : `Pergunta ${idx + 1}: ✕ errou`;
+    resumoQuiz.appendChild(item);
+  });
+}
+
+btnRefazer.addEventListener("click", () => {
+  indiceAtual = 0;
+  acertos = 0;
+  historico = [];
+
+  telaResultado.classList.add("oculto");
+  telaQuiz.classList.remove("oculto");
+  mostrarPergunta();
+});
 </script>
 </body>
 </html>
