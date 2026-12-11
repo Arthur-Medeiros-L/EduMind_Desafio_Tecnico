@@ -31,9 +31,7 @@
     max-width: 760px;
     width: 100%;
     box-sizing: border-box;
-    margin: 24px auto;
     background: #fff;
-    border-radius: 12px;
     padding: 24px;
     box-shadow: 0 2px 8px rgba(0,0,0,.08);
 }
@@ -46,17 +44,19 @@
     margin-bottom: 16px;
 }
 
-ul {
+  ul {
     padding-left: 0;
   }
-
-ul li
+  ul li
 {
     list-style-type: none;
     margin-bottom: 10px;
-
 }
-
+  h3 {
+    font-size: 18px;
+    color: #0f766e;
+    margin-top: 36px;
+}
   label {
     display: block; 
     font-weight: bold;
@@ -196,26 +196,12 @@ ul li
     color: #0f766e;
   }
 
-  .dicas {
-    margin-top: 20px;
-    font-size: 15px;
-}
-  .dicas a {
-    color: #0f5132;
-    font-weight: bold;
-}
-  footer {
-    text-align: center;
-    font-size: 13px;
-    color: #52606d;
-    margin: 24px 0;
-}
 </style>
 </head>
 <body>
 <header>
   <h1>EduMind$</h1>
-  <p>Lição</p>
+  <p>Trilha Primeiros Passos</p>
 </header>
 
 <main class="container">
@@ -237,9 +223,7 @@ ul li
     </div>
 
     <div class="campo">
-      <p id="progresso-pergunta">
-          Pergunta X de X
-      </p>
+      <h3 id="progresso-pergunta"></h3>
       <h2 id="enunciado-pergunta">[ENUNCIADO]</h2>
       <ul class="alternativas">
           <li><button class="alternativa" type="button">[ALTERNATIVA A]</button></li>
@@ -276,8 +260,6 @@ ul li
   </section>
   
 </main>
-
-<footer>Página de teste do processo seletivo EduMind$. Tema fictício.</footer>
 
 <script>
   let indiceAtual = 0;
