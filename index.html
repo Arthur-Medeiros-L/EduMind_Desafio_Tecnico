@@ -124,7 +124,7 @@ ul li
 
   }
 
-  #prox_pergunta {
+  #prox-pergunta {
     background: #0f766e;
     color: #fff;
     width: 100%;
@@ -193,7 +193,7 @@ ul li
     <p id="progresso-pergunta">
         Pergunta X de X
     </p>
-    <h2>[ENUNCIADO]</h2>
+    <h2 id="enunciado-pergunta">[ENUNCIADO]</h2>
     <ul class="alternativas">
         <li><button class="alternativa" type="button">[ALTERNATIVA A]</button></li>
         <li><button class="alternativa" type="button">[ALTERNATIVA B]</button></li>
@@ -206,7 +206,7 @@ ul li
   </div>
 
   <div class="campo">
-    <button id="prox_pergunta" class="oculto" type="button">Próxima Pergunta</button>
+    <button id="prox-pergunta" class="oculto" type="button">Próxima Pergunta</button>
   </div>
   
   
@@ -215,7 +215,127 @@ ul li
 <footer>Página de teste do processo seletivo EduMind$. Tema fictício.</footer>
 
 <script>
+  let indiceAtual = 0; // começa na pergunta 0 (a primeira)
+  let acertos = 0;     // começa com 0 acertos
+  let historico = [];  // vai guardar true (acertou) ou false (errou) para a tela final[cite: 6]
+
+  // Pegando os elementos do HTML (ajuste os IDs para os que você usar no seu index.html)
+  const Progresso = document.getElementById("progresso-pergunta");
+  const Enunciado = document.getElementById("enunciado-pergunta");
+  const botoesAlt = document.querySelectorAll(".alternativa");
+  const Feedback = document.getElementById("feedback-quiz");
+  const btnProx = document.getElementById("prox-pergunta");
   
+  const perguntas = [
+  {
+    progresso: "PERGUNTA 1 DE 3",
+    enunciado: "Qual destes itens é uma necessidade para o Lucas?",
+    alternativas: [
+      "a) Uma capa nova para o celular",
+      "b) O caderno para as aulas",
+      "c) Um lanche na cantina"
+    ],
+    correta: 1, // índice 1 = segunda alternativa ("b) O caderno para as aulas")
+    acerto: "Acertou! O caderno é essencial para os estudos.",
+    erro: "Ainda não. Esse item pode esperar; o caderno é essencial para os estudos."
+  },
+  {
+    progresso: "PERGUNTA 2 DE 3",
+    enunciado: "[PERGUNTA 2]",
+    alternativas: [
+      "a) [ALTERNATIVA A)]",
+      "b) [ALTERNATIVA B)]",
+      "c) [ALTERNATIVA C)]"
+    ],
+    correta: 0, // índice 0 = alternativa (A)")
+    acerto: "Acertou!",
+    erro: "Ainda não. Esse item pode esperar."
+  },
+  {
+    progresso: "PERGUNTA 3 DE 3",
+    enunciado: "[PERGUNTA 3]",
+    alternativas: [
+      "a) [ALTERNATIVA A)]",
+      "b) [ALTERNATIVA B)]",
+      "c) [ALTERNATIVA C)]"
+    ],
+    correta: 2, // índice 2 = alternativa (C)")
+    acerto: "Acertou!",
+    erro: "Ainda não. Esse item pode esperar."
+  }
+];
+
+function mostrarPergunta() {
+  const atual = perguntas[indiceAtual];
+
+  Progresso.textContent = atual.progresso;
+  Enunciado.textContent = atual.enunciado;
+
+  // Esconde feedback e botão "Próxima pergunta" até o usuário responder[cite: 6]
+  Feedback.classList.add("oculto");
+  Feedback.classList.remove("feedback--acerto", "feedback--erro");
+  btnProx.classList.add("oculto");
+
+  // Preenche cada um dos 3 botões e deixa pronto para clique
+  botoesAlt.forEach((botao, indice) => {
+    botao.textContent = atual.alternativas[indice];
+    botao.disabled = false;
+    botao.classList.remove("correta", "errada", "inativa");
+  });
+}
+
+function responder(indiceClicado) {
+  const atual = perguntas[indiceAtual];
+  const acertou = indiceClicado === atual.correta;
+
+  if (acertou) {
+    acertos++;
+  }
+  historico.push(acertou);
+
+  // Atualiza visual e bloqueia todos os botões após responder[cite: 6]
+  botoesAlt.forEach((botao, indice) => {
+    botao.disabled = true;
+
+    if (indice === atual.correta) {
+      botao.classList.add("correta");
+    } else if (indice === indiceClicado) {
+      botao.classList.add("errada");
+    } else {
+      botao.classList.add("inativa");
+    }
+  });
+
+  // Mostra o feedback de acerto ou erro
+  Feedback.textContent = acertou ? atual.acerto : atual.erro;
+  Feedback.classList.remove("oculto", "feedback--acerto", "feedback--erro");
+  Feedback.classList.add(acertou ? "feedback--acerto" : "feedback--erro");
+
+  // Revela o botão "Próxima pergunta" só depois da resposta[cite: 6]
+  btnProx.classList.remove("oculto");
+}
+
+// Clique em cada alternativa
+botoesAlt.forEach((botao, indice) => {
+  botao.addEventListener("click", () => {
+    responder(indice);
+  });
+});
+
+// Clique em "Próxima pergunta"
+btnProx.addEventListener("click", () => {
+  indiceAtual++;
+
+  if (indiceAtual < perguntas.length) {
+    mostrarPergunta();
+  } else {
+    // Aqui você troca para a tela de resultado final (Tela 2)[cite: 6]
+    console.log("Fim do quiz! Acertos:", acertos, "Histórico:", historico);
+  }
+});
+
+// Inicia a primeira pergunta assim que a página carrega
+mostrarPergunta();
 </script>
 </body>
 </html>
