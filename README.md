@@ -47,23 +47,19 @@ Para visualisar o código, você pode abrir o arquivo index.html em algum editor
 * e. gravidade (baixa, média ou alta): gravidade baixa, pois este problema não afeta o funcionamento do simulador de meta que pode continuar sendo utilizado mesmo com a falha do botão "Limpar". 
 * f. dispositivo ou navegador usado: navegador Opera GX.
 
-* a. título do problema: arredondamento incorreto da quantidade de semanas.
-* b. passos para reproduzir: (Exemplo) colocar 100 de valor da meta e 15 no poupado por semana. Clicar em "Calcular".
-* c. resultado esperado: Resultar em 7 semanas para atingir a meta, pois é primeiro número inteiro de semanas a ultrapassar a meta (15 * 7 = 105).
-* d. resultado obtido: Resulta em 6 semanas pois o resultado está sendo arredondado para baixo. Seguindo o mesmo exemplo anterior, 100 / 15 é igual a 6,666... e ao ser arredondado para baixo, vira 6, o que é exibido ao usuário.
-* e. gravidade (baixa, média ou alta): gravidade alta, pois isto afeta diretamente no funcionamento do simulador de meta. Calcular uma meta de forma errada pode prejudicar imensamente o planejamento do usuário.
-* f. dispositivo ou navegador usado: navegador Opera GX.
+a. título do problema: arredondamento incorreto da quantidade de semanas.
+b. passos para reproduzir: (Exemplo) colocar 100 de valor da meta e 15 no poupado por semana. Clicar em "Calcular".
+c. resultado esperado: Resultar em 7 semanas para atingir a meta, pois é primeiro número inteiro de semanas a ultrapassar a meta (15 * 7 = 105).
+d. resultado obtido: Resulta em 6 semanas pois o resultado está sendo arredondado para baixo. Seguindo o mesmo exemplo anterior, 100 / 15 é igual a 6,666... e ao ser arredondado para baixo, vira 6, o que é exibido ao usuário.
+e. gravidade (baixa, média ou alta): gravidade alta, pois isto afeta diretamente no funcionamento do simulador de meta. Calcular uma meta de forma errada pode prejudicar imensamente o planejamento do usuário.
+f. dispositivo ou navegador usado: navegador Opera GX.
 
 ---
 
 ## e) Declaração de uso de inteligência artificial
 Usei IA neste desafio? (X) Sim ( ) Não
-
 | Parte do desafio | Ferramenta de IA (nome e versão) | Para que usei | O que mudei ou conferi depois |
-
-
-| quiz | Gemini | explicar um conceito (elementos ocultos com css), gerar código (parte lógica), corrigir erros | Ajustei os IDs e nomes de variáveis no arquivo "index.html", preenchi os enunciados das perguntas 2 e 3 e testei todo o fluxo no navegador. |
-
-| estrutura da tela | Gemini | gerar código, revisar ou melhorar o código | Estruturei as seções "#tela-quiz" e "#tela-resultado" com a classe ".oculto" e ajustei o alinhamento do ".container" e do cabeçalho para ficarem centralizados como eu queria. |
-
-| estilo e responsividade | Gemini | revisar ou melhorar o código, corrigir erro | Conferi o layout responsivo e fiz  outros ajustes estilísticos menores.
+|---|---|---|---|
+| quiz | Gemini | explicar um conceito (elementos ocultos com CSS), gerar código (parte lógica), corrigir erros | Ajustei os IDs e nomes de variáveis no arquivo `index.html`, preenchi os enunciados das perguntas 2 e 3 e testei todo o fluxo no navegador. |
+| estrutura da tela | Gemini | gerar código, revisar ou melhorar o código | Estruturei as seções `#tela-quiz` e `#tela-resultado` com a classe `.oculto` e ajustei o alinhamento do `.container` e do cabeçalho para ficarem centralizados como eu queria. |
+| estilo e responsividade | Gemini | revisar ou melhorar o código, corrigir erro | Conferi o layout responsivo e fiz outros ajustes estilísticos menores. |
